@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website 1 - Signal Generator</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; background: #0d0d0d; color: #fff; }
+  h1 { margin-top: 30px; font-size: 2.5em; }
+  button { padding: 15px 30px; font-size: 1.2em; margin: 20px; cursor: pointer; background: #ffcc00; border: none; border-radius: 10px; }
+  #multiplier { font-size: 3em; margin: 20px; }
+  #history { margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1>Website 1 - Signal Generator</h1>
+<div id="multiplier">Multiplier: 1.00</div>
+<button onclick="generateMultiplier()">Generate Next Signal</button>
+
+<h2>Round: <span id="round">0</span></h2>
+<h3>History:</h3>
+<ul id="history"></ul>
+
+<script>
+let round = 0;
+let history = [];
+
+function generateMultiplier() {
+    round++;
+    document.getElementById('round').innerText = round;
+    
+    // Generate random multiplier (1.00 - 250.00) with 2 decimals
+    let multiplier = (Math.random() * 249 + 1).toFixed(2);
+    document.getElementById('multiplier').innerText = `Multiplier: ${multiplier}`;
+
+    // Add to history
+    history.unshift(multiplier); // newest first
+    if (history.length > 10) history.pop(); // keep last 10
+    updateHistory();
+
+    // Optional: expose multiplier to Website 2 via API (simulate)
+    window.latestMultiplier = multiplier; // for demo only
+}
+
+function updateHistory() {
+    const historyList = document.getElementById('history');
+    historyList.innerHTML = '';
+    history.forEach(mult => {
+        let li = document.createElement('li');
+        li.innerText = mult;
+        historyList.appendChild(li);
+    });
+}
+
+// For testing, you can access window.latestMultiplier from Website 2 simulation
+</script>
+
+</body>
+</html>
